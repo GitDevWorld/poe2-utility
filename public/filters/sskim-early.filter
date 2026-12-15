@@ -9,21 +9,21 @@
 # SSKIM-EARLY 설정 요약 (시즌 초반용)
 #------------------------------------
 # [표시 규칙]  NeverSink 1-REGULAR 그대로 - 레벨링·초반 맵핑에서 거의 모든 아이템이 보임
-#   + 방어구/무기 미확인 등급 5 : 크게 강조 (lv6),  등급 4 : 강조 (t_popup)  ※ 나머지 장비도 숨기지 않음
+#   + 방어구/무기 미확인 등급 5 : 크게 강조 (lv5),  등급 4 : 강조 (t_popup)  ※ 나머지 장비도 숨기지 않음
 #   + 반지/목걸이 : 일반·마법·희귀·고유 전부 표시 (t_ring)
 #
-# [가치별 소리]  lv1이 가장 신나는 소리
+# [가치별 소리]  lv1이 가장 신나는 소리. 시즌 초반이라 원래 정책보다 한 단계씩 올림
 #   lv1 : 거울, Hinekora's Lock, 1티어 고유, 21/21 젬, 금고 열쇠
 #   lv2 : 분열의 오브, 빛의 징조, 보스 초대장, S급 혈통 젬, 탐험 일지
-#   lv3 : 고대 턱뼈, Architect's Orb, 상위 징조(축성·절사·소멸), 보스/희귀 성유물 열쇠
-#   lv4 : 디바인보다 살짝 위 S화폐, 2티어 고유, A급 혈통 젬, 20레벨 미가공 젬
-#   lv5 : 디바인 오브 + 나머지 S티어 화폐/징조/컨텐츠 화폐
-#   lv6 : A티어 화폐/컨텐츠 화폐, 16등급 경로석, 5등급 장비, 특출난 아이템, 조각 20개+
-#   lv7 : B~D티어 화폐, 레벨링 화폐, 에센스, 서판, 경로석, 젬, 3티어 고유
+#   lv3 : 고대 턱뼈, Architect's Orb, 상위 징조, 성유물 열쇠, 디바인보다 살짝 위 S화폐, 2티어 고유, A급 혈통 젬, 20레벨 미가공 젬
+#   lv4 : 디바인 오브 + 나머지 S티어 화폐/징조/컨텐츠 화폐
+#   lv5 : A티어 화폐/컨텐츠 화폐, 16등급 경로석, 5등급 장비, 특출난 아이템, 조각 20개+
+#   lv6 : B~D티어 화폐, 레벨링 화폐, 에센스, 서판, 경로석, 젬, 3티어 이하 고유
+#   lv7 : 변환·증강 오브, 화폐 조각, 하위 룬, 미가공 스킬 젬
 #
 # [유형별 소리]
-#   t_ring : 반지/목걸이   t_popup : 4등급 장비, 주얼, 유물, 퀘스트, 새 아이템
-#   t_stack : 조각   t_flask : 부적/플라스크
+#   t_ring : 반지/목걸이 (희귀·마법 포함)   t_popup : 4등급 장비, 상위 베이스 희귀 장비, 주얼, 유물, 퀘스트, 새 아이템
+#   t_stack : 조각, 큰 골드 더미   t_flask : 부적
 #
 # [설치] 이 필터 + mp3 11개(lv1~lv7, t_*)를 %userprofile%/Documents/My Games/Path of Exile 2/ 에 함께 넣기
 # AUTHOR:   NeverSink
@@ -155,6 +155,8 @@ Show # %D7 $type->gold $tier->stack3 !gold_pilehuge
 	SetBackgroundColor 20 20 0 255
 	PlayEffect Orange
 	MinimapIcon 1 Yellow Cross
+	DisableDropSound True
+CustomAlertSound "t_stack.mp3" 100
 
 Show # %D6 $type->gold $tier->stack2 !gold_pilelarge
 	StackSize >= 2000
@@ -163,6 +165,8 @@ Show # %D6 $type->gold $tier->stack2 !gold_pilelarge
 	SetBorderColor 255 255 255 255
 	PlayEffect Orange Temp
 	MinimapIcon 1 White Cross
+	DisableDropSound True
+CustomAlertSound "t_stack.mp3" 100
 
 Show # %D5 $type->gold $tier->stack1 !gold_pilemedium
 	StackSize >= 650
@@ -179,6 +183,8 @@ Show # %D6 $type->gold $tier->stackxl1lvl !gold_pilelarge
 	SetBorderColor 255 255 255 255
 	PlayEffect Orange Temp
 	MinimapIcon 1 White Cross
+	DisableDropSound True
+CustomAlertSound "t_stack.mp3" 100
 
 Show # %D6 $type->gold $tier->stackxl2lvl !gold_pilelarge
 	StackSize >= 1000
@@ -188,6 +194,8 @@ Show # %D6 $type->gold $tier->stackxl2lvl !gold_pilelarge
 	SetBorderColor 255 255 255 255
 	PlayEffect Orange Temp
 	MinimapIcon 1 White Cross
+	DisableDropSound True
+CustomAlertSound "t_stack.mp3" 100
 
 Show # %D5 $type->gold $tier->stack1lvl !gold_pilemedium
 	StackSize >= 100
@@ -234,7 +242,7 @@ Show # %D9 $type->exoticbases $tier->superexoticbases !exotics_btier
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Blue
 	MinimapIcon 0 Blue Diamond
 
@@ -246,7 +254,7 @@ Show # %D8 $type->exoticbases $tier->kalandrabases !exotics_btier
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Blue
 	MinimapIcon 0 Blue Diamond
 
@@ -270,7 +278,7 @@ Show # %D8 $type->exoticbases $tier->pseudocrafts1 !exotics_btier
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Blue
 	MinimapIcon 0 Blue Diamond
 
@@ -355,7 +363,7 @@ Show # %D9 $type->exotic->exceptional $tier->overqual1q1 !exotics_artifacthigh
 	SetBorderColor 240 0 0 255
 	SetBackgroundColor 70 0 20 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Orange
 	MinimapIcon 0 Orange Pentagon
 
@@ -370,7 +378,7 @@ Show # %D9 $type->exotic->exceptional $tier->oversockt1s3 !exotics_artifacthigh
 	SetBorderColor 240 0 0 255
 	SetBackgroundColor 70 0 20 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Orange
 	MinimapIcon 0 Orange Pentagon
 
@@ -385,7 +393,7 @@ Show # %D9 $type->exotic->exceptional $tier->oversockt1s2 !exotics_artifacthigh
 	SetBorderColor 240 0 0 255
 	SetBackgroundColor 70 0 20 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Orange
 	MinimapIcon 0 Orange Pentagon
 
@@ -399,7 +407,7 @@ Show # %D9 $type->exotic->exceptional $tier->chancingoverqual !itemproperty_acha
 	SetBorderColor 125 255 89 255
 	SetBackgroundColor 0 50 0
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Diamond
 
@@ -414,7 +422,7 @@ Show # %D9 $type->exotic->exceptional $tier->chancingoversocket3 !itemproperty_a
 	SetBorderColor 125 255 89 255
 	SetBackgroundColor 0 50 0
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Diamond
 
@@ -429,7 +437,7 @@ Show # %D9 $type->exotic->exceptional $tier->chancingoversocket2 !itemproperty_a
 	SetBorderColor 125 255 89 255
 	SetBackgroundColor 0 50 0
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Diamond
 
@@ -509,7 +517,7 @@ Show # sskim: Tier 5 armour and weapons
 	PlayEffect Blue
 	MinimapIcon 0 Blue Diamond
 	DisableDropSound True
-CustomAlertSound "lv6.mp3" 300
+CustomAlertSound "lv5.mp3" 300
 
 Show # sskim: Tier 4 armour and weapons
 	UnidentifiedItemTier 4
@@ -537,7 +545,7 @@ CustomAlertSound "t_popup.mp3" 300
 #	SetBorderColor 255 0 0 255
 #	SetBackgroundColor 255 255 255 255
 #	DisableDropSound True
-#	CustomAlertSound "lv5.mp3" 300
+#	CustomAlertSound "lv4.mp3" 300
 #	PlayEffect Red
 #	MinimapIcon 0 Red Star
 
@@ -551,7 +559,7 @@ Show # %D7 $type->chancing $tier->chancea !itemproperty_achancing
 	SetBorderColor 125 255 89 255
 	SetBackgroundColor 0 50 0
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Diamond
 
@@ -970,7 +978,7 @@ Show # %D9 $type->endgame->normalcraft->economy $tier->group1t1 !itemproperty_ae
 	SetBorderColor 255 127 127 255
 	SetBackgroundColor 65 0 0
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Diamond
 
@@ -999,7 +1007,7 @@ Show # %D9 $type->endgame->normalcraft->economy $tier->group2t1 !itemproperty_ae
 	SetBorderColor 255 127 127 255
 	SetBackgroundColor 65 0 0
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Diamond
 
@@ -1115,6 +1123,8 @@ Show # %D4 $type->ut->rare $tier->gear3b !gear_highlightedsize
 	AreaLevel >= 65
 	SetFontSize 40
 	SetBackgroundColor 20 20 0 255
+	DisableDropSound True
+CustomAlertSound "t_popup.mp3" 300
 
 Show # %D3 $type->ut->rare $tier->gear2b !gear_highlightedsize
 	UnidentifiedItemTier >= 2
@@ -1155,6 +1165,8 @@ Show # %D3 $type->ut->rare $tier->gear3c !gear_highlightedsize
 	AreaLevel >= 65
 	SetFontSize 40
 	SetBackgroundColor 20 20 0 255
+	DisableDropSound True
+CustomAlertSound "t_popup.mp3" 300
 
 Show # %D3 $type->ut->rare $tier->gear2c !gear_highlightedsize
 	UnidentifiedItemTier >= 2
@@ -1325,6 +1337,8 @@ Show # %D4 $type->ut->rare $tier->j2c !gear_highlightedsize
 	AreaLevel >= 65
 	SetFontSize 40
 	SetBackgroundColor 20 20 0 255
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D5 $type->ut->rare $tier->anyremaining5gear !exotics_btier
 	UnidentifiedItemTier >= 5
@@ -1459,6 +1473,8 @@ Show # %D5 $type->ut->magic $tier->gear3b !gear_highlightdrop2
 	AreaLevel >= 65
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_popup.mp3" 300
 
 Show # %D4 $type->ut->magic $tier->gear2b !gear_highlightdrop2
 	UnidentifiedItemTier >= 2
@@ -1487,6 +1503,8 @@ Show # %D5 $type->ut->magic $tier->gear4c !gear_highlightdrop2
 	AreaLevel >= 65
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_popup.mp3" 300
 
 Show # %D3 $type->ut->magic $tier->gear3c !gear_highlightdrop2
 	UnidentifiedItemTier >= 3
@@ -1495,6 +1513,8 @@ Show # %D3 $type->ut->magic $tier->gear3c !gear_highlightdrop2
 	AreaLevel >= 65
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_popup.mp3" 300
 
 Show # %D3 $type->ut->magic $tier->gear2c !gear_highlightdrop2
 	UnidentifiedItemTier >= 2
@@ -1551,6 +1571,8 @@ Show # %D6 $type->ut->magic $tier->j2a !gear_highlightdrop2
 	AreaLevel >= 65
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D7 $type->ut->magic $tier->j5b !exotics_ctier
 	UnidentifiedItemTier >= 5
@@ -1595,6 +1617,8 @@ Show # %D5 $type->ut->magic $tier->j2b !gear_highlightdrop2
 	AreaLevel >= 65
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D7 $type->ut->magic $tier->j5c !exotics_ctier
 	UnidentifiedItemTier >= 5
@@ -1627,6 +1651,8 @@ Show # %D5 $type->ut->magic $tier->j3c !gear_highlightdrop2
 	AreaLevel >= 65
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D4 $type->ut->magic $tier->j2c !gear_highlightdrop2
 	UnidentifiedItemTier >= 2
@@ -1635,6 +1661,8 @@ Show # %D4 $type->ut->magic $tier->j2c !gear_highlightdrop2
 	AreaLevel >= 65
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D5 $type->ut->magic $tier->anyremaining5gear !exotics_ctier
 	UnidentifiedItemTier >= 5
@@ -1655,6 +1683,8 @@ Show # %D4 $type->ut->magic $tier->anyremaining4gear !gear_highlightdrop2
 	AreaLevel >= 65
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_popup.mp3" 300
 
 Show # %D6 $type->ut->magic $tier->anyremaining5j !exotics_ctier
 	UnidentifiedItemTier >= 5
@@ -1675,6 +1705,8 @@ Show # %D5 $type->ut->magic $tier->anyremaining4j !gear_highlightdrop2
 	AreaLevel >= 65
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 #===============================================================================================================
 # [[0900]] Endgame Flasks
@@ -1750,6 +1782,8 @@ Show # %D5 $type->endgame->charms $tier->hight1charms !typebased_flaskcharms1hig
 	SetFontSize 40
 	SetBorderColor 245 175 0
 	SetBackgroundColor 10 60 40
+	DisableDropSound True
+CustomAlertSound "t_flask.mp3" 300
 
 Show # %D4 $type->endgame->charms $tier->highothercharms !typebased_flaskcharms1high
 	Mirrored False
@@ -1762,6 +1796,8 @@ Show # %D4 $type->endgame->charms $tier->highothercharms !typebased_flaskcharms1
 	SetFontSize 40
 	SetBorderColor 245 175 0
 	SetBackgroundColor 10 60 40
+	DisableDropSound True
+CustomAlertSound "t_flask.mp3" 300
 
 Show # %D3 $type->endgame->charms $tier->qualitycharms !typebased_flaskcharms
 	Mirrored False
@@ -1773,6 +1809,8 @@ Show # %D3 $type->endgame->charms $tier->qualitycharms !typebased_flaskcharms
 	SetFontSize 40
 	SetBorderColor 100 100 100
 	SetBackgroundColor 10 60 40
+	DisableDropSound True
+CustomAlertSound "t_flask.mp3" 300
 
 Show # %D4 $type->endgame->charms $tier->earlymappingcharms !typebased_flaskcharms
 	Mirrored False
@@ -1785,6 +1823,8 @@ Show # %D4 $type->endgame->charms $tier->earlymappingcharms !typebased_flaskchar
 	SetFontSize 40
 	SetBorderColor 100 100 100
 	SetBackgroundColor 10 60 40
+	DisableDropSound True
+CustomAlertSound "t_flask.mp3" 300
 
 Show # %D2 $type->endgame->charms $tier->anycharm !typebased_flaskcharms
 	Mirrored False
@@ -1958,6 +1998,8 @@ Show # %D7 $type->endgame->jewellery $tier->jt1ideallevel !gear_highlightdrop2
 	AreaLevel >= 65
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D5 $type->endgame->jewellery $tier->jt2ideallevel !gear_highlightdrop2
 	Mirrored False
@@ -1968,6 +2010,8 @@ Show # %D5 $type->endgame->jewellery $tier->jt2ideallevel !gear_highlightdrop2
 	AreaLevel >= 65
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D3 $type->endgame->jewellery $tier->jt3ideallevel !gear_highlight3
 	Mirrored False
@@ -1977,6 +2021,8 @@ Show # %D3 $type->endgame->jewellery $tier->jt3ideallevel !gear_highlight3
 	BaseType == "Crimson Amulet" "Double Belt" "Emerald Ring" "Fine Belt" "Heavy Belt" "Iron Ring" "Lazuli Ring" "Long Belt" "Rawhide Belt"
 	AreaLevel >= 65
 	SetFontSize 40
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D2 $type->endgame->jewellery $tier->jt4ideallevel !gear_highlight3
 	Mirrored False
@@ -1986,6 +2032,8 @@ Show # %D2 $type->endgame->jewellery $tier->jt4ideallevel !gear_highlight3
 	BaseType == "Linen Belt" "Mail Belt" "Ornate Belt" "Wide Belt"
 	AreaLevel >= 65
 	SetFontSize 40
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D5 $type->endgame->jewellery $tier->jt1 !gear_highlightdrop3
 	Mirrored False
@@ -1995,6 +2043,8 @@ Show # %D5 $type->endgame->jewellery $tier->jt1 !gear_highlightdrop3
 	AreaLevel >= 65
 	SetFontSize 40
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D4 $type->endgame->jewellery $tier->jt2 !gear_highlightdrop3
 	Mirrored False
@@ -2004,6 +2054,8 @@ Show # %D4 $type->endgame->jewellery $tier->jt2 !gear_highlightdrop3
 	AreaLevel >= 65
 	SetFontSize 40
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D3 $type->endgame->jewellery $tier->jt3 !gear_highlight4
 	Mirrored False
@@ -2012,6 +2064,8 @@ Show # %D3 $type->endgame->jewellery $tier->jt3 !gear_highlight4
 	BaseType == "Crimson Amulet" "Double Belt" "Emerald Ring" "Fine Belt" "Heavy Belt" "Iron Ring" "Lazuli Ring" "Long Belt" "Rawhide Belt"
 	AreaLevel >= 65
 	SetFontSize 38
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D2 $type->endgame->jewellery $tier->jt4 !gear_highlight4
 	Mirrored False
@@ -2020,6 +2074,8 @@ Show # %D2 $type->endgame->jewellery $tier->jt4 !gear_highlight4
 	BaseType == "Linen Belt" "Mail Belt" "Ornate Belt" "Wide Belt"
 	AreaLevel >= 65
 	SetFontSize 38
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 #------------------------------------
 #   [1107] Normal, Magic Crafting: Decorator Removers
@@ -2247,6 +2303,8 @@ Show # %D7 $type->rr->jewelleryeg $tier->t1 !gear_jewellery1
 	SetBackgroundColor 75 75 0
 	PlayEffect Yellow
 	MinimapIcon 1 White Diamond
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D6 $type->rr->jewelleryeg $tier->t2 !gear_jewellery1
 	ItemLevel >= 82
@@ -2256,6 +2314,8 @@ Show # %D6 $type->rr->jewelleryeg $tier->t2 !gear_jewellery1
 	SetBackgroundColor 75 75 0
 	PlayEffect Yellow
 	MinimapIcon 1 White Diamond
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D5 $type->rr->jewelleryeg $tier->t3 !gear_jewellery2
 	ItemLevel >= 82
@@ -2265,6 +2325,8 @@ Show # %D5 $type->rr->jewelleryeg $tier->t3 !gear_jewellery2
 	SetBackgroundColor 20 20 0 255
 	PlayEffect Yellow
 	MinimapIcon 1 White Diamond
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D4 $type->rr->jewelleryeg $tier->t4 !gear_jewellery2
 	ItemLevel >= 82
@@ -2274,6 +2336,8 @@ Show # %D4 $type->rr->jewelleryeg $tier->t4 !gear_jewellery2
 	SetBackgroundColor 20 20 0 255
 	PlayEffect Yellow
 	MinimapIcon 1 White Diamond
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D6 $type->rr->jewellery $tier->t1 !gear_jewellery1
 	ItemLevel >= 65
@@ -2283,6 +2347,8 @@ Show # %D6 $type->rr->jewellery $tier->t1 !gear_jewellery1
 	SetBackgroundColor 75 75 0
 	PlayEffect Yellow
 	MinimapIcon 1 White Diamond
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D5 $type->rr->jewellery $tier->t2 !gear_jewellery1
 	ItemLevel >= 65
@@ -2292,6 +2358,8 @@ Show # %D5 $type->rr->jewellery $tier->t2 !gear_jewellery1
 	SetBackgroundColor 75 75 0
 	PlayEffect Yellow
 	MinimapIcon 1 White Diamond
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D4 $type->rr->jewellery $tier->t3 !gear_jewellery2
 	ItemLevel >= 65
@@ -2301,6 +2369,8 @@ Show # %D4 $type->rr->jewellery $tier->t3 !gear_jewellery2
 	SetBackgroundColor 20 20 0 255
 	PlayEffect Yellow
 	MinimapIcon 1 White Diamond
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D3 $type->rr->jewellery $tier->t4 !gear_jewellery2
 	ItemLevel >= 65
@@ -2310,6 +2380,8 @@ Show # %D3 $type->rr->jewellery $tier->t4 !gear_jewellery2
 	SetBackgroundColor 20 20 0 255
 	PlayEffect Yellow
 	MinimapIcon 1 White Diamond
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 #===============================================================================================================
 # [[1500]] Endgame - Rare - Gear
@@ -2324,6 +2396,8 @@ Show # %D5 $type->rr $tier->t1_top !gear_highlightedsize
 	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
 	SetFontSize 40
 	SetBackgroundColor 20 20 0 255
+	DisableDropSound True
+CustomAlertSound "t_popup.mp3" 300
 
 Show # %D4 $type->rr $tier->t1_other !gear_highlightedsize
 	ItemLevel >= 65
@@ -2332,6 +2406,8 @@ Show # %D4 $type->rr $tier->t1_other !gear_highlightedsize
 	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
 	SetFontSize 40
 	SetBackgroundColor 20 20 0 255
+	DisableDropSound True
+CustomAlertSound "t_popup.mp3" 300
 
 # !! Waypoint c6.rare.t2.all : "Rare Endgame Items - T2 (70ish+ gear), no tier" : "Rares"
 
@@ -2341,6 +2417,8 @@ Show # %D4 $type->rr $tier->t2_top !gear_highlightedsize
 	BaseType == "Abyssal Cuirass" "Acrid Wand" "Aegis Quarterstaff" "Akoyan Club" "Ancient Buckler" "Ancient Cuffs" "Apostle Leggings" "Ashbark Talisman" "Attuned Wand" "Austere Garb" "Barbed Bracers" "Baroque Targe" "Cavalry Boots" "Champion Helm" "Charmed Shoes" "Chronal Sceptre" "Cinched Boots" "Clasped Sceptre" "Commander Gauntlets" "Cryptic Helm" "Cultist Gauntlets" "Death Mantle" "Desert Cap" "Divine Crown" "Dragonscale Boots" "Dreaming Quarterstaff" "Elegant Crossbow" "Elegant Wraps" "Extravagant Crossbow" "Fanatic Bow" "Fang Talisman" "Faridun Mask" "Feathered Raiment" "Flexed Crossbow" "Flowing Raiment" "Fortified Hammer" "Fortress Sabatons" "Fortress Tower Shield" "Frigid Wand" "Fungal Talisman" "Gemini Crossbow" "Gleaming Cuffs" "Grand Bracers" "Grand Spear" "Guardian Bow" "Heavy Trap" "Holy Longsword" "Hook Trap" "Kamasan Tiara" "Khanda" "Leyline Focus" "Luxurious Slippers" "Masked Greathelm" "Masterwork Trap" "Midnight Dirk" "Molten Shortsword" "Noble Sabatons" "Opulent Gloves" "Ornate Greaves" "Ornate Knife" "Ornate Mitts" "Ornate Plate" "Overclad Armour" "Paragon Greathelm" "Penetrating Quiver" "Quickslip Shoes" "Rambler Jacket" "Reaping Staff" "Rending Staff" "Roaring Staff" "Ruination Maul" "Sacramental Robe" "Sacred Focus" "Saintly Crown" "Sanctified Staff" "Sandsworn Sandals" "Searing Wand" "Seastorm Mantle" "Siphoning Wand" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Sorcerous Tiara" "Spectral Kris" "Spiked Spear" "Stalking Bracers" "Stalking Spear" "Stoic Sceptre" "Strife Pick" "Striking Quarterstaff" "Swiftstalker Coat" "Tawhoan Greatclub" "Temple Spear" "Temporal Blade" "Thane Mail" "Thunder Talisman" "Trapper Hood" "Utzaal Cuirass" "Vaal Crest Shield" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Tower Shield" "Vaal Wraps" "Vampiric Sword" "Visceral Quiver" "Volant Quiver" "Voltaic Staff" "Warlock Leggings" "Woven Cap" "Wrath Sceptre" "Wyrmscale Coat"
 	SetFontSize 40
 	SetBackgroundColor 20 20 0 255
+	DisableDropSound True
+CustomAlertSound "t_popup.mp3" 300
 
 Show # %D3 $type->rr $tier->t2_a1 !gear_weakrare1
 	ItemLevel >= 75
@@ -2576,7 +2654,7 @@ Hide # $type->hidelayer $tier->raresendgame
 #	SetBorderColor 255 0 0 255
 #	SetBackgroundColor 255 255 255 255
 #	DisableDropSound True
-#	CustomAlertSound "lv5.mp3" 300
+#	CustomAlertSound "lv4.mp3" 300
 #	PlayEffect Red
 #	MinimapIcon 0 Red Star
 
@@ -2587,7 +2665,7 @@ Show # %H8 $type->xenotiering $tier->a !xeno_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 28 55 135 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red UpsideDownHouse
 
@@ -2598,7 +2676,7 @@ Show # %H7 $type->xenotiering $tier->b !xeno_b
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 70 130 225 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow UpsideDownHouse
 
@@ -2609,7 +2687,7 @@ Show # %H6 $type->xenotiering $tier->c !xeno_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 125 180 240 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 1 White UpsideDownHouse
 
@@ -2641,7 +2719,7 @@ Show # $type->legacytemp $tier->any !xeno_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 28 55 135 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red UpsideDownHouse
 
@@ -2653,7 +2731,7 @@ Show # %H8 $type->verisium $tier->massive !xeno_b
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 70 130 225 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow UpsideDownHouse
 
@@ -2704,7 +2782,7 @@ Show # %D4 $type->sockets->general $tier->socketleveling1 !currency_d
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 240 180 100 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 2 White Circle
 
@@ -2715,6 +2793,8 @@ Show # %D4 $type->sockets->general $tier->socketleveling2 !currency_supply2
 	SetFontSize 38
 	SetTextColor 220 175 132
 	SetBorderColor 220 175 132
+	DisableDropSound True
+CustomAlertSound "lv7.mp3" 300
 
 Show # $type->sockets->general $tier->s !apex_stier
 	Class == "Augment"
@@ -2724,7 +2804,7 @@ Show # $type->sockets->general $tier->s !apex_stier
 	SetBorderColor 255 0 0 255
 	SetBackgroundColor 255 255 255 255
 	DisableDropSound True
-	CustomAlertSound "lv5.mp3" 300
+	CustomAlertSound "lv4.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Star
 
@@ -2736,7 +2816,7 @@ Show # %H8 $type->sockets->general $tier->a !currency_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -2748,7 +2828,7 @@ Show # %H7 $type->sockets->general $tier->b !currency_b
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow Circle
 
@@ -2760,7 +2840,7 @@ Show # %H6 $type->sockets->general $tier->c !currency_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 139 87 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
 
@@ -2772,7 +2852,7 @@ Show # %H5 $type->sockets->general $tier->d !currency_d
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 240 180 100 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 2 White Circle
 
@@ -2784,6 +2864,8 @@ Show # %H4 $type->sockets->general $tier->e !currency_e
 	SetBorderColor 240 207 132
 	PlayEffect White Temp
 	MinimapIcon 2 Grey Circle
+	DisableDropSound True
+CustomAlertSound "lv7.mp3" 300
 
 Show # %H3 $type->sockets->general $tier->supplylow !currency_supply2
 	Class == "Augment"
@@ -2791,6 +2873,8 @@ Show # %H3 $type->sockets->general $tier->supplylow !currency_supply2
 	SetFontSize 38
 	SetTextColor 220 175 132
 	SetBorderColor 220 175 132
+	DisableDropSound True
+CustomAlertSound "lv7.mp3" 300
 
 Hide # $type->sockets->general $tier->exhide !utility_minimize
 	Class == "Augment"
@@ -2817,7 +2901,7 @@ Show # $type->sockets->general $tier->restex !utility_unknownitem
 #	SetBorderColor 255 0 0 255
 #	SetBackgroundColor 255 255 255 255
 #	DisableDropSound True
-#	CustomAlertSound "lv5.mp3" 300
+#	CustomAlertSound "lv4.mp3" 300
 #	PlayEffect Red
 #	MinimapIcon 0 Red Star
 
@@ -2829,7 +2913,7 @@ Show # %H8 $type->specialcurrency->wombgifts $tier->a !currency_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -2840,7 +2924,7 @@ Show # %H8 $type->specialcurrency->wombgifts $tier->a !currency_a
 #	SetBorderColor 0 0 0 255
 #	SetBackgroundColor 245 105 90 255
 #	DisableDropSound True
-#	CustomAlertSound "lv7.mp3" 300
+#	CustomAlertSound "lv6.mp3" 300
 #	PlayEffect Yellow
 #	MinimapIcon 1 Yellow Circle
 
@@ -2852,7 +2936,7 @@ Show # %H6 $type->specialcurrency->wombgifts $tier->c !currency_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 139 87 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
 
@@ -2863,7 +2947,7 @@ Show # %H6 $type->specialcurrency->wombgifts $tier->c !currency_c
 #	SetBorderColor 0 0 0 255
 #	SetBackgroundColor 240 180 100 255
 #	DisableDropSound True
-#	CustomAlertSound "lv7.mp3" 300
+#	CustomAlertSound "lv6.mp3" 300
 #	PlayEffect White
 #	MinimapIcon 2 White Circle
 
@@ -3015,7 +3099,7 @@ Show # %H8 $type->gems->lineage $tier->a !uniques_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 188 96 37 255
 	DisableDropSound True
-	CustomAlertSound "lv4.mp3" 300
+	CustomAlertSound "lv3.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Yellow Star
 
@@ -3027,7 +3111,7 @@ Show # %H7 $type->gems->lineage $tier->b !uniques_x
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 188 96 37 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Blue
 	MinimapIcon 1 Blue Star
 
@@ -3039,7 +3123,7 @@ Show # %H6 $type->gems->lineage $tier->c !uniques_b
 	SetBorderColor 188 96 37 255
 	SetBackgroundColor 53 13 13 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Brown
 	MinimapIcon 1 Brown Star
 
@@ -3048,7 +3132,7 @@ Show # %H6 $type->gems->lineage $tier->c !uniques_b
 #	SetFontSize 40
 #	SetTextColor 188 96 37 255
 #	DisableDropSound True
-#	CustomAlertSound "t_popup.mp3" 300
+#	CustomAlertSound "lv6.mp3" 300
 #	PlayEffect Brown
 #	MinimapIcon 2 Brown Star
 
@@ -3059,7 +3143,7 @@ Show # %H6 $type->gems->lineage $tier->c !uniques_b
 #	SetBorderColor 255 0 0 255
 #	SetBackgroundColor 255 255 255 255
 #	DisableDropSound True
-#	CustomAlertSound "lv5.mp3" 300
+#	CustomAlertSound "lv4.mp3" 300
 #	PlayEffect Red
 #	MinimapIcon 0 Red Star
 
@@ -3070,7 +3154,7 @@ Show # %H6 $type->gems->lineage $tier->c !uniques_b
 #	SetBorderColor 20 240 240
 #	SetBackgroundColor 6 0 60
 #	DisableDropSound True
-#	CustomAlertSound "lv7.mp3" 300
+#	CustomAlertSound "lv6.mp3" 300
 #	PlayEffect Cyan
 #	MinimapIcon 1 Cyan Triangle
 
@@ -3080,7 +3164,7 @@ Show # %H6 $type->gems->lineage $tier->c !uniques_b
 #	SetTextColor 20 240 240
 #	SetBorderColor 20 240 240
 #	DisableDropSound True
-#	CustomAlertSound "lv7.mp3" 300
+#	CustomAlertSound "lv6.mp3" 300
 #	PlayEffect Cyan
 #	MinimapIcon 1 Cyan Triangle
 
@@ -3091,6 +3175,8 @@ Show # %H5 $type->gems->special $tier->c !typebased_gems3
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	PlayEffect Cyan Temp
+	DisableDropSound True
+CustomAlertSound "lv7.mp3" 300
 
 #Show # %H4 $type->gems->special $tier->d !typebased_gems3
 #	Class == "Skill Gems" "Support Gems"
@@ -3109,7 +3195,7 @@ Show # $type->gems->uncut $tier->spirit20 !apex_stier
 	SetBorderColor 255 0 0 255
 	SetBackgroundColor 255 255 255 255
 	DisableDropSound True
-	CustomAlertSound "lv4.mp3" 300
+	CustomAlertSound "lv3.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Star
 
@@ -3121,7 +3207,7 @@ Show # $type->gems->uncut $tier->skill20 !apex_stier
 	SetBorderColor 255 0 0 255
 	SetBackgroundColor 255 255 255 255
 	DisableDropSound True
-	CustomAlertSound "lv4.mp3" 300
+	CustomAlertSound "lv3.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Star
 
@@ -3135,7 +3221,7 @@ Show # %H6 $type->gems->uncut $tier->spirit19 !typebased_gems1
 	SetBorderColor 20 240 240
 	SetBackgroundColor 6 0 60
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3147,7 +3233,7 @@ Show # %H6 $type->gems->uncut $tier->skill19 !typebased_gems1
 	SetBorderColor 20 240 240
 	SetBackgroundColor 6 0 60
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3161,7 +3247,7 @@ Show # %H6 $type->gems->uncut $tier->spiritgemprogression18 !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3173,7 +3259,7 @@ Show # %H6 $type->gems->uncut $tier->spiritgemprogression17 !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3185,7 +3271,7 @@ Show # %H6 $type->gems->uncut $tier->spiritgemprogression16 !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3197,7 +3283,7 @@ Show # %H6 $type->gems->uncut $tier->spiritgemprogression15 !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3209,7 +3295,7 @@ Show # %H6 $type->gems->uncut $tier->spiritgemprogression14 !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3223,7 +3309,7 @@ Show # %H5 $type->gems->uncut $tier->skillgemprogression18 !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3235,7 +3321,7 @@ Show # %H5 $type->gems->uncut $tier->skillgemprogression17 !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3247,7 +3333,7 @@ Show # %H5 $type->gems->uncut $tier->skillgemprogression16 !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3259,7 +3345,7 @@ Show # %H5 $type->gems->uncut $tier->skillgemprogression15 !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3271,7 +3357,7 @@ Show # %H5 $type->gems->uncut $tier->skillgemprogression14 !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3284,7 +3370,7 @@ Show # %H5 $type->gems->uncut $tier->spiritcampaign !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3295,7 +3381,7 @@ Show # %H5 $type->gems->uncut $tier->skillcampaign !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3306,7 +3392,7 @@ Show # %H5 $type->gems->uncut $tier->supportcampaign !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3317,7 +3403,7 @@ Show # %H6 $type->gems->uncut $tier->supportearlymaps !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3330,7 +3416,7 @@ Show # %H5 $type->gems->uncut $tier->otherspiriteg !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3341,7 +3427,7 @@ Show # %H5 $type->gems->uncut $tier->othersupporteg !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3352,6 +3438,8 @@ Show # %H5 $type->gems->uncut $tier->otherskilleg !typebased_gems3
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	PlayEffect Cyan Temp
+	DisableDropSound True
+CustomAlertSound "lv7.mp3" 300
 
 # Hider for filterblade
 
@@ -3394,7 +3482,7 @@ Show # $type->gems $tier->any !typebased_gems2
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
@@ -3628,7 +3716,7 @@ Show # $type->waystones $tier->corrupted8high !maps_specialb
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 235 220 245 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Purple Square
 
@@ -3640,7 +3728,7 @@ Show # $type->waystones $tier->enchanted1 !maps_specialb
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 235 220 245 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Purple Square
 
@@ -3653,7 +3741,7 @@ Show # %D5 $type->waystones $tier->enchanted2 !maps_specialc
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 200 200 200 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 2 Purple Square
 
@@ -3666,7 +3754,7 @@ Show # %D4 $type->waystones $tier->enchanted34 !maps_specialc
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 200 200 200 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 2 Purple Square
 
@@ -3678,7 +3766,7 @@ Show # %H4 $type->waystones $tier->corrupted8 !maps_specialc
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 200 200 200 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 2 Purple Square
 
@@ -3694,7 +3782,7 @@ Show # $type->waystones $tier->waystone_t16 !maps_specialb
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 235 220 245 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Purple Square
 
@@ -3704,7 +3792,7 @@ Show # $type->waystones $tier->waystone_t15 !maps_regularhighest
 	SetTextColor 0 0 0 255
 	SetBackgroundColor 235 235 235 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 1 Red Square
 
@@ -3716,7 +3804,7 @@ Show # %D5 $type->waystones $tier->waystone_t14 !maps_regularhigh
 	SetTextColor 0 0 0 255
 	SetBackgroundColor 200 200 200 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow Temp
 	MinimapIcon 1 Yellow Square
 
@@ -3726,7 +3814,7 @@ Show # %DS3 $type->waystones $tier->waystone_t13 !maps_regularhigh
 	SetTextColor 0 0 0 255
 	SetBackgroundColor 200 200 200 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow Temp
 	MinimapIcon 1 Yellow Square
 
@@ -3736,7 +3824,7 @@ Show # %DS3 $type->waystones $tier->waystone_t12 !maps_regularhigh
 	SetTextColor 0 0 0 255
 	SetBackgroundColor 200 200 200 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow Temp
 	MinimapIcon 1 Yellow Square
 
@@ -3748,7 +3836,7 @@ Show # %DS3 $type->waystones $tier->waystone_t11 !maps_regularmid
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 1 White Square
 
@@ -3758,7 +3846,7 @@ Show # %DS3 $type->waystones $tier->waystone_t10 !maps_regularmid
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 1 White Square
 
@@ -3768,7 +3856,7 @@ Show # %DS3 $type->waystones $tier->waystone_t9 !maps_regularmid
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 1 White Square
 
@@ -3778,7 +3866,7 @@ Show # %DS3 $type->waystones $tier->waystone_t8 !maps_regularmid
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 1 White Square
 
@@ -3788,7 +3876,7 @@ Show # %DS3 $type->waystones $tier->waystone_t7 !maps_regularmid
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 1 White Square
 
@@ -3800,7 +3888,7 @@ Show # %DS3 $type->waystones $tier->waystone_t6 !maps_regularlow
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3810,7 +3898,7 @@ Show # %DS3 $type->waystones $tier->waystone_t5 !maps_regularlow
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3820,7 +3908,7 @@ Show # %DS3 $type->waystones $tier->waystone_t4 !maps_regularlow
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3830,7 +3918,7 @@ Show # %DS3 $type->waystones $tier->waystone_t3 !maps_regularlow
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3840,7 +3928,7 @@ Show # %DS3 $type->waystones $tier->waystone_t2 !maps_regularlow
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3850,7 +3938,7 @@ Show # %DS3 $type->waystones $tier->waystone_t1 !maps_regularlow
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3860,7 +3948,7 @@ Show # %D4 $type->waystones $tier->waystone_rares_other !maps_regularlow
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3896,7 +3984,7 @@ Show # %D4 $type->currency->leveling $tier->jewellers !currency_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 139 87 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
 
@@ -3909,7 +3997,7 @@ Show # %D5 $type->currency->leveling $tier->rare
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 240 180 100 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 2 White Circle
 
@@ -3920,6 +4008,8 @@ Show # %D4 $type->currency->leveling $tier->magic
 	SetFontSize 42
 	SetTextColor 220 175 132
 	SetBorderColor 220 175 132
+	DisableDropSound True
+CustomAlertSound "lv7.mp3" 300
 
 Show # %D3 $type->currency->leveling $tier->wisdomstart
 	Class == "Stackable Currency"
@@ -3991,7 +4081,7 @@ Show # sskim: S tier currency slightly above Divine
 	PlayEffect Red
 	MinimapIcon 0 Red Star
 	DisableDropSound True
-CustomAlertSound "lv4.mp3" 300
+CustomAlertSound "lv3.mp3" 300
 
 Show # sskim: Divine Orb
 	Class == "Stackable Currency"
@@ -4003,7 +4093,7 @@ Show # sskim: Divine Orb
 	PlayEffect Red
 	MinimapIcon 0 Red Star
 	DisableDropSound True
-CustomAlertSound "lv5.mp3" 300
+CustomAlertSound "lv4.mp3" 300
 
 Show # $type->currency $tier->s !apex_stier
 	Class == "Incubators" "Stackable Currency"
@@ -4013,7 +4103,7 @@ Show # $type->currency $tier->s !apex_stier
 	SetBorderColor 255 0 0 255
 	SetBackgroundColor 255 255 255 255
 	DisableDropSound True
-	CustomAlertSound "lv5.mp3" 300
+	CustomAlertSound "lv4.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Star
 
@@ -4025,7 +4115,7 @@ Show # %H8 $type->currency $tier->a !currency_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -4037,7 +4127,7 @@ Show # %H7 $type->currency $tier->b !currency_b
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow Circle
 
@@ -4049,7 +4139,7 @@ Show # %H6 $type->currency $tier->c !currency_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 139 87 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
 
@@ -4061,7 +4151,7 @@ Show # %H5 $type->currency $tier->d !currency_d
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 240 180 100 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 2 White Circle
 
@@ -4073,6 +4163,8 @@ Show # %H3 $type->currency $tier->e !currency_e
 	SetBorderColor 240 207 132
 	PlayEffect White Temp
 	MinimapIcon 2 Grey Circle
+	DisableDropSound True
+CustomAlertSound "lv7.mp3" 300
 
 Show # %H2 $type->currency $tier->supplymagic !currency_supply2
 	Class == "Incubators" "Stackable Currency"
@@ -4080,6 +4172,8 @@ Show # %H2 $type->currency $tier->supplymagic !currency_supply2
 	SetFontSize 38
 	SetTextColor 220 175 132
 	SetBorderColor 220 175 132
+	DisableDropSound True
+CustomAlertSound "lv7.mp3" 300
 
 Show # %H1 $type->currency $tier->supplieslow !currency_supply4
 	Class == "Incubators" "Stackable Currency"
@@ -4109,7 +4203,7 @@ Show # $type->currency->emotions $tier->s !apex_stier
 	SetBorderColor 255 0 0 255
 	SetBackgroundColor 255 255 255 255
 	DisableDropSound True
-	CustomAlertSound "lv5.mp3" 300
+	CustomAlertSound "lv4.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Star
 
@@ -4121,7 +4215,7 @@ Show # %H8 $type->currency->emotions $tier->a !currency_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -4133,7 +4227,7 @@ Show # %H7 $type->currency->emotions $tier->b !currency_b
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow Circle
 
@@ -4145,7 +4239,7 @@ Show # %H6 $type->currency->emotions $tier->c !currency_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 139 87 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
 
@@ -4156,7 +4250,7 @@ Show # %H6 $type->currency->emotions $tier->c !currency_c
 #	SetBorderColor 0 0 0 255
 #	SetBackgroundColor 240 180 100 255
 #	DisableDropSound True
-#	CustomAlertSound "lv7.mp3" 300
+#	CustomAlertSound "lv6.mp3" 300
 #	PlayEffect White
 #	MinimapIcon 2 White Circle
 
@@ -4198,7 +4292,7 @@ Show # $type->currency->emotions $tier->restex !utility_unknownitem
 #	SetBorderColor 255 0 0 255
 #	SetBackgroundColor 255 255 255 255
 #	DisableDropSound True
-#	CustomAlertSound "lv5.mp3" 300
+#	CustomAlertSound "lv4.mp3" 300
 #	PlayEffect Red
 #	MinimapIcon 0 Red Star
 
@@ -4210,7 +4304,7 @@ Show # %H8 $type->currency->catalysts $tier->a !currency_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -4222,7 +4316,7 @@ Show # %H7 $type->currency->catalysts $tier->b !currency_b
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow Circle
 
@@ -4234,7 +4328,7 @@ Show # %H6 $type->currency->catalysts $tier->c !currency_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 139 87 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
 
@@ -4245,7 +4339,7 @@ Show # %H6 $type->currency->catalysts $tier->c !currency_c
 #	SetBorderColor 0 0 0 255
 #	SetBackgroundColor 240 180 100 255
 #	DisableDropSound True
-#	CustomAlertSound "lv7.mp3" 300
+#	CustomAlertSound "lv6.mp3" 300
 #	PlayEffect White
 #	MinimapIcon 2 White Circle
 
@@ -4288,7 +4382,7 @@ Show # $type->currency->essence $tier->s !apex_stier
 	SetBorderColor 255 0 0 255
 	SetBackgroundColor 255 255 255 255
 	DisableDropSound True
-	CustomAlertSound "lv5.mp3" 300
+	CustomAlertSound "lv4.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Star
 
@@ -4300,7 +4394,7 @@ Show # %H8 $type->currency->essence $tier->a !currency_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -4312,7 +4406,7 @@ Show # %H7 $type->currency->essence $tier->b !currency_b
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow Circle
 
@@ -4324,7 +4418,7 @@ Show # %H6 $type->currency->essence $tier->c !currency_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 139 87 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
 
@@ -4336,7 +4430,7 @@ Show # %H5 $type->currency->essence $tier->d !currency_d
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 240 180 100 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 2 White Circle
 
@@ -4379,7 +4473,7 @@ Show # $type->currency->omen $tier->s !apex_stier
 	SetBorderColor 255 0 0 255
 	SetBackgroundColor 255 255 255 255
 	DisableDropSound True
-	CustomAlertSound "lv5.mp3" 300
+	CustomAlertSound "lv4.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Star
 
@@ -4391,7 +4485,7 @@ Show # %H8 $type->currency->omen $tier->a !currency_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -4403,7 +4497,7 @@ Show # %H7 $type->currency->omen $tier->b !currency_b
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 105 90 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow Circle
 
@@ -4415,7 +4509,7 @@ Show # %H6 $type->currency->omen $tier->c !currency_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 139 87 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 1 Yellow Circle
 
@@ -4427,7 +4521,7 @@ Show # %H5 $type->currency->omen $tier->d !currency_d
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 240 180 100 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect White
 	MinimapIcon 2 White Circle
 
@@ -4480,7 +4574,7 @@ Show # $type->maplike->special $tier->vaultkeys !fragments_b
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 220 0 255 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Purple
 	MinimapIcon 1 Yellow Hexagon
 
@@ -4553,7 +4647,7 @@ Show # %H8 $type->uniques $tier->t2 !uniques_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 188 96 37 255
 	DisableDropSound True
-	CustomAlertSound "lv4.mp3" 300
+	CustomAlertSound "lv3.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Yellow Star
 
@@ -4569,7 +4663,7 @@ Show # $type->uniques $tier->twicecorrupteduniques !uniques_exceptional
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 188 96 37 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Purple
 	MinimapIcon 0 Purple Star
 
@@ -4581,7 +4675,7 @@ Show # $type->uniques $tier->vaalmodunique !uniques_exceptional
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 188 96 37 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Purple
 	MinimapIcon 0 Purple Star
 
@@ -4593,7 +4687,7 @@ Show # $type->uniques $tier->multispecialhigh !uniques_x
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 188 96 37 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Blue
 	MinimapIcon 1 Blue Star
 
@@ -4605,7 +4699,7 @@ Show # %D5 $type->uniques $tier->overqualityuniques !uniques_exceptional
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 188 96 37 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Purple
 	MinimapIcon 0 Purple Star
 
@@ -4618,7 +4712,7 @@ Show # %D5 $type->uniques $tier->oversocketuniques1 !uniques_exceptional
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 188 96 37 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Purple
 	MinimapIcon 0 Purple Star
 
@@ -4631,7 +4725,7 @@ Show # %D5 $type->uniques $tier->oversocketuniques2 !uniques_exceptional
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 188 96 37 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Purple
 	MinimapIcon 0 Purple Star
 
@@ -4643,7 +4737,7 @@ Show # $type->uniques $tier->multispecial !uniques_x
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 188 96 37 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Blue
 	MinimapIcon 1 Blue Star
 
@@ -4660,7 +4754,7 @@ Show # %H6 $type->uniques $tier->earlyleague !uniques_b
 	SetBorderColor 188 96 37 255
 	SetBackgroundColor 53 13 13 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Brown
 	MinimapIcon 1 Brown Star
 
@@ -4686,7 +4780,7 @@ Show # $type->uniques $tier->corrupteduniques !uniques_b
 	SetBorderColor 188 96 37 255
 	SetBackgroundColor 53 13 13 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Brown
 	MinimapIcon 1 Brown Star
 
@@ -4702,7 +4796,7 @@ Show # %D5 $type->uniques $tier->vaaltypeuniques !uniques_b
 	SetBorderColor 188 96 37 255
 	SetBackgroundColor 53 13 13 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Brown
 	MinimapIcon 1 Brown Star
 
@@ -4726,7 +4820,7 @@ Show # %H5 $type->uniques $tier->t3boss !uniques_xbossdrop
 	SetBorderColor 188 96 37 255
 	SetBackgroundColor 53 13 13 255
 	DisableDropSound True
-	CustomAlertSound "t_popup.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Brown
 	MinimapIcon 2 Blue Star
 
@@ -4738,7 +4832,7 @@ Show # %H5 $type->uniques $tier->t3 !uniques_b
 	SetBorderColor 188 96 37 255
 	SetBackgroundColor 53 13 13 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Brown
 	MinimapIcon 1 Brown Star
 
@@ -4752,7 +4846,7 @@ Show # %H4 $type->uniques $tier->hideable !uniques_c
 	SetFontSize 40
 	SetTextColor 188 96 37 255
 	DisableDropSound True
-	CustomAlertSound "t_popup.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Brown
 	MinimapIcon 2 Brown Star
 
@@ -4781,7 +4875,7 @@ Show # %H6 $type->currency->splinter $tier->t1 !fragments_splinter1
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 220 0 255 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Kite
 
@@ -4794,7 +4888,7 @@ Show # %H6 $type->currency->splinter $tier->t2 !fragments_splinter2
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 220 0 255 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Purple
 	MinimapIcon 0 Red Kite
 
@@ -4853,7 +4947,7 @@ Show # $type->fragments->generic $tier->a !fragments_a
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 220 0 255 255
 	DisableDropSound True
-	CustomAlertSound "lv6.mp3" 300
+	CustomAlertSound "lv5.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Hexagon
 
@@ -4864,7 +4958,7 @@ Show # $type->fragments->generic $tier->b !fragments_b
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 220 0 255 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Purple
 	MinimapIcon 1 Yellow Hexagon
 
@@ -4875,7 +4969,7 @@ Show # $type->fragments->generic $tier->c !fragments_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 180 75 225 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Purple Temp
 	MinimapIcon 1 White Hexagon
 
@@ -4885,7 +4979,7 @@ Show # $type->fragments->generic $tier->c !fragments_c
 #	SetBorderColor 200 75 200 255
 #	SetBackgroundColor 50 0 75
 #	DisableDropSound True
-#	CustomAlertSound "lv7.mp3" 300
+#	CustomAlertSound "lv6.mp3" 300
 #	PlayEffect Purple Temp
 #	MinimapIcon 2 White Hexagon
 
@@ -4936,7 +5030,7 @@ Show # %HS4 $type->miscmapitemsextra $tier->trialkeysanctumtop !fragments_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 180 75 225 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Purple Temp
 	MinimapIcon 1 White Hexagon
 
@@ -4948,7 +5042,7 @@ Show # %H4 $type->miscmapitemsextra $tier->trialkeysanctum3 !fragments_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 180 75 225 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Purple Temp
 	MinimapIcon 1 White Hexagon
 
@@ -4978,7 +5072,7 @@ Show # %HS5 $type->miscmapitemsextra $tier->trialspecial !fragments_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 180 75 225 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Purple Temp
 	MinimapIcon 1 White Hexagon
 
@@ -4990,7 +5084,7 @@ Show # %HS4 $type->miscmapitemsextra $tier->trialkeyultimatumtop !fragments_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 180 75 225 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Purple Temp
 	MinimapIcon 1 White Hexagon
 
@@ -5002,7 +5096,7 @@ Show # %H4 $type->miscmapitemsextra $tier->trialkeyultimatumhigh !fragments_c
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 180 75 225 255
 	DisableDropSound True
-	CustomAlertSound "lv7.mp3" 300
+	CustomAlertSound "lv6.mp3" 300
 	PlayEffect Purple Temp
 	MinimapIcon 1 White Hexagon
 
@@ -5351,6 +5445,8 @@ Show # %D4 $type->leveling->charms $tier->selected !typebased_flaskcharms
 	SetFontSize 40
 	SetBorderColor 100 100 100
 	SetBackgroundColor 10 60 40
+	DisableDropSound True
+CustomAlertSound "t_flask.mp3" 300
 
 Show # %D2 $type->leveling->charms $tier->any !typebased_flaskcharms
 	Rarity Normal Magic
@@ -5411,6 +5507,8 @@ Show # %D6 $type->leveling->rare->universal $tier->jewellery !gear_jewellery1
 	SetBackgroundColor 75 75 0
 	PlayEffect Yellow
 	MinimapIcon 1 White Diamond
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D6 $type->leveling->rare->universal $tier->highertier4 !exotics_btier
 	UnidentifiedItemTier >= 4
@@ -5720,6 +5818,8 @@ Show # %D4 $type->leveling->normalmagicremarkable $tier->jewellery !gear_highlig
 	Class == "Amulets" "Belts" "Rings"
 	SetFontSize 42
 	SetBackgroundColor 30 0 70 255
+	DisableDropSound True
+CustomAlertSound "t_ring.mp3" 300
 
 Show # %D5 $type->leveling->normalmagicremarkable $tier->earlyboots !gear_highlightdrop2
 	Rarity Magic
