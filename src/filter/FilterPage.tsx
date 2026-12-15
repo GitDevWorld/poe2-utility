@@ -7,7 +7,10 @@ type FilterInfo = {
   id: string;
   name: string;
   file: string;
-  followUrl: string;
+  /** 공식 홈페이지 온라인 필터. 아직 안 올린 필터는 비워 둔다. */
+  followUrl?: string;
+  /** 기반 NeverSink 필터 */
+  base: string;
   summary: string;
   rules: { label: string; show: string }[];
   /** 가치별 소리 (lv1이 가장 신나는 소리) */
@@ -15,13 +18,42 @@ type FilterInfo = {
   typeSounds: Sound[];
 };
 
-const BASE = "NeverSink 6-UBER PLUS STRICT";
-
 const FILTERS: FilterInfo[] = [
+  {
+    id: "sskim-early",
+    name: "시즌 초반",
+    file: "/filters/sskim-early.filter",
+    base: "NeverSink 1-REGULAR 1.0",
+    summary: "시즌 초반 레벨링·초반 맵핑용. 거의 모든 아이템을 보여 주고, 소리는 아래 필터와 같은 정책.",
+    rules: [
+      { label: "전체", show: "NeverSink 1-REGULAR 그대로 (레벨링 화폐·장비·고유·경로석 등 거의 전부 표시)" },
+      { label: "방어구·무기", show: "숨기지 않음. 5등급은 크게 강조(lv6), 4등급은 강조(t_popup)" },
+      { label: "반지·목걸이", show: "모든 등급 표시 (일반·마법·희귀·고유)" },
+    ],
+    valueSounds: [
+      { file: "lv1", items: "칼란드라의 거울, 히네코라의 머리카락, 1티어 고유, 21/21 젬, 금고 열쇠" },
+      { file: "lv2", items: "분열의 오브, 빛의 징조, 보스 초대장, S급 혈통 젬, 탐험 일지" },
+      { file: "lv3", items: "고대 턱뼈, 건축가의 오브, 상위 징조(축성·절사·소멸), 보스·희귀 성유물 열쇠" },
+      {
+        file: "lv4",
+        items: "신성한 오브보다 살짝 위 S화폐(완벽한 쥬얼러·엑잘티드·카오스 오브 등), 고대 심연 뼈, 2티어 고유, A급 혈통 젬, 20레벨 미가공 젬",
+      },
+      { file: "lv5", items: "신성한 오브 + 나머지 S티어 화폐·징조·콘텐츠 화폐" },
+      { file: "lv6", items: "A티어 화폐·콘텐츠 화폐, 16등급 경로석, 5등급 장비, 특출난 아이템, 조각 20개+" },
+      { file: "lv7", items: "B~D티어 화폐, 레벨링 화폐, 에센스, 서판, 경로석, 젬, 3티어 고유" },
+    ],
+    typeSounds: [
+      { file: "t_ring", items: "반지·목걸이" },
+      { file: "t_popup", items: "4등급 장비, 저티어 고유, 주얼, 유물, 퀘스트 아이템, 새 아이템" },
+      { file: "t_stack", items: "조각" },
+      { file: "t_flask", items: "고품질 부적" },
+    ],
+  },
   {
     id: "sskim",
     name: "씹양태증증미김성수 렛츠고",
     file: "/filters/sskim.filter",
+    base: "NeverSink 6-UBER PLUS STRICT",
     followUrl: "https://poe2.kakaogames.com/kr/my-account/item-filters/38zzK1TX",
     summary: "장신구는 다 보고, 장비는 4~5등급만 보는 기본 파밍용.",
     rules: [
@@ -60,6 +92,7 @@ const FILTERS: FilterInfo[] = [
     id: "jjm",
     name: "돈만쳐먹는정정민필터",
     file: "/filters/jjm.filter",
+    base: "NeverSink 6-UBER PLUS STRICT",
     followUrl: "https://poe2.kakaogames.com/kr/my-account/item-filters/BNPD81hx",
     summary: "위 필터에서 장비·골드·잡고유를 더 숨긴 화폐 위주 파밍용.",
     rules: [
@@ -124,7 +157,7 @@ export function FilterPage() {
     <div className="page">
       <header className="hero">
         <div>
-          <p className="eyebrow">Path of Exile 2 · {BASE} 기반</p>
+          <p className="eyebrow">Path of Exile 2 · NeverSink 기반</p>
           <h1>아이템 필터</h1>
         </div>
       </header>
@@ -148,12 +181,15 @@ export function FilterPage() {
           <div>
             <h2>{filter.name}</h2>
             <p>{filter.summary}</p>
+            <p className="filter-base">기반: {filter.base}</p>
           </div>
           <div className="filter-actions">
-            <a className="btn btn-primary" href={filter.followUrl} target="_blank" rel="noreferrer">
-              필터 팔로우
-            </a>
-            <a className="btn" href={filter.file} download>
+            {filter.followUrl && (
+              <a className="btn btn-primary" href={filter.followUrl} target="_blank" rel="noreferrer">
+                필터 팔로우
+              </a>
+            )}
+            <a className={filter.followUrl ? "btn" : "btn btn-primary"} href={filter.file} download>
               필터 파일
             </a>
             <a className="btn" href="/filters/poe2-filter-sounds.zip" download>
@@ -169,9 +205,9 @@ export function FilterPage() {
           </li>
           <li>
             소리가 나려면 <strong>사운드 (zip)</strong>을 받아 mp3 11개를{" "}
-            <code>문서\My Games\Path of Exile 2</code> 폴더에 풀어 넣습니다. 두 필터 모두 같은 사운드를 씁니다.
+            <code>문서\My Games\Path of Exile 2</code> 폴더에 풀어 넣습니다. 모든 필터가 같은 사운드를 씁니다.
           </li>
-          <li>팔로우 대신 파일로 쓰려면 필터 파일도 같은 폴더에 넣고 게임에서 고릅니다.</li>
+          <li>팔로우 대신 파일로 쓰려면(팔로우 버튼이 없는 필터 포함) 필터 파일도 같은 폴더에 넣고 게임에서 고릅니다.</li>
         </ol>
 
         <h3 className="filter-subtitle">보이는 것</h3>
