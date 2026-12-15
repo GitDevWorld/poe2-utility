@@ -18,36 +18,55 @@ type FilterInfo = {
   typeSounds: Sound[];
 };
 
+const EARLY_VALUE_SOUNDS: Sound[] = [
+  { file: "lv1", items: "칼란드라의 거울, 히네코라의 머리카락, 1티어 고유, 21/21 젬, 금고 열쇠" },
+  { file: "lv2", items: "분열의 오브, 빛의 징조, 보스 초대장, S급 혈통 젬, 탐험 일지" },
+  {
+    file: "lv3",
+    items: "고대 턱뼈, 건축가의 오브, 상위 징조, 성유물 열쇠, 신성한 오브보다 살짝 위 S화폐, 2티어 고유, A급 혈통 젬, 20레벨 미가공 젬",
+  },
+  { file: "lv4", items: "신성한 오브 + 나머지 S티어 화폐·징조·콘텐츠 화폐" },
+  { file: "lv5", items: "A티어 화폐·콘텐츠 화폐, 16등급 경로석, 5등급 장비, 특출난 아이템, 조각 20개+" },
+  { file: "lv6", items: "B~D티어 화폐, 레벨링 화폐, 에센스, 서판, 경로석, 젬, 3티어 이하 고유" },
+  { file: "lv7", items: "변환·증강 오브, 화폐 조각, 하위 룬, 미가공 스킬 젬" },
+];
+
+const EARLY_TYPE_SOUNDS: Sound[] = [
+  { file: "t_ring", items: "반지·목걸이 (희귀·마법 포함)" },
+  { file: "t_popup", items: "4등급 장비, 상위 베이스 희귀 장비, 주얼, 유물, 퀘스트 아이템, 새 아이템" },
+  { file: "t_stack", items: "조각, 큰 골드 더미" },
+  { file: "t_flask", items: "부적" },
+];
+
 const FILTERS: FilterInfo[] = [
   {
     id: "sskim-early",
     name: "시즌 초반",
     file: "/filters/sskim-early.filter",
     base: "NeverSink 1-REGULAR 1.0",
-    summary: "시즌 초반 레벨링·초반 맵핑용. 거의 모든 아이템을 보여 주고, 소리는 아래 필터보다 한 단계씩 높게.",
+    summary: "시즌 초반 레벨링·초반 맵핑용. 거의 모든 아이템을 보여 주고, 소리는 기본 파밍 필터(씹양태…)보다 한 단계씩 높게.",
     rules: [
       { label: "전체", show: "NeverSink 1-REGULAR 그대로 (레벨링 화폐·장비·고유·경로석 등 거의 전부 표시)" },
       { label: "방어구·무기", show: "숨기지 않음. 5등급은 크게 강조(lv5), 4등급은 강조(t_popup)" },
       { label: "반지·목걸이", show: "모든 등급 표시 (일반·마법·희귀·고유)" },
     ],
-    valueSounds: [
-      { file: "lv1", items: "칼란드라의 거울, 히네코라의 머리카락, 1티어 고유, 21/21 젬, 금고 열쇠" },
-      { file: "lv2", items: "분열의 오브, 빛의 징조, 보스 초대장, S급 혈통 젬, 탐험 일지" },
-      {
-        file: "lv3",
-        items: "고대 턱뼈, 건축가의 오브, 상위 징조, 성유물 열쇠, 신성한 오브보다 살짝 위 S화폐, 2티어 고유, A급 혈통 젬, 20레벨 미가공 젬",
-      },
-      { file: "lv4", items: "신성한 오브 + 나머지 S티어 화폐·징조·콘텐츠 화폐" },
-      { file: "lv5", items: "A티어 화폐·콘텐츠 화폐, 16등급 경로석, 5등급 장비, 특출난 아이템, 조각 20개+" },
-      { file: "lv6", items: "B~D티어 화폐, 레벨링 화폐, 에센스, 서판, 경로석, 젬, 3티어 이하 고유" },
-      { file: "lv7", items: "변환·증강 오브, 화폐 조각, 하위 룬, 미가공 스킬 젬" },
+    valueSounds: EARLY_VALUE_SOUNDS,
+    typeSounds: EARLY_TYPE_SOUNDS,
+  },
+  {
+    id: "sskim-semi",
+    name: "시즌 초반 2단계",
+    file: "/filters/sskim-semi.filter",
+    base: "NeverSink 2-SEMI-STRICT 1.0",
+    summary: "맵핑을 시작하면 쓰는 한 단계 엄격한 버전. 위 필터에서 맵의 저가치 잡템만 조금 더 숨기고, 소리는 같다.",
+    rules: [
+      { label: "전체", show: "NeverSink 2-SEMI-STRICT 기준 (레벨링 구간은 위 필터와 같음)" },
+      { label: "추가로 숨김", show: "맵(65+)의 75레벨+ 하위 베이스 희귀 장비, 소켓만 있는 잡템, 초반 맵 궁극 플라스크, 변환 조각·지혜 두루마리" },
+      { label: "방어구·무기", show: "5등급은 크게 강조(lv5), 4등급은 강조(t_popup)" },
+      { label: "반지·목걸이", show: "모든 등급 표시 (일반·마법·희귀·고유)" },
     ],
-    typeSounds: [
-      { file: "t_ring", items: "반지·목걸이 (희귀·마법 포함)" },
-      { file: "t_popup", items: "4등급 장비, 상위 베이스 희귀 장비, 주얼, 유물, 퀘스트 아이템, 새 아이템" },
-      { file: "t_stack", items: "조각, 큰 골드 더미" },
-      { file: "t_flask", items: "부적" },
-    ],
+    valueSounds: EARLY_VALUE_SOUNDS,
+    typeSounds: EARLY_TYPE_SOUNDS,
   },
   {
     id: "sskim",
