@@ -43,7 +43,7 @@ const FILTERS: FilterInfo[] = [
     id: "sskim-early",
     name: "시즌 초반",
     file: "/filters/sskim-early.filter",
-    base: "NeverSink 1-REGULAR 1.0",
+    base: "NeverSink 1-REGULAR 1.0.1",
     summary: "시즌 초반 레벨링·초반 맵핑용. 거의 모든 아이템을 보여 주고, 소리는 기본 파밍 필터(씹양태…)보다 한 단계씩 높게.",
     rules: [
       { label: "전체", show: "NeverSink 1-REGULAR 그대로 (레벨링 화폐·장비·고유·경로석 등 거의 전부 표시)" },
@@ -57,7 +57,7 @@ const FILTERS: FilterInfo[] = [
     id: "sskim-semi",
     name: "시즌 초반 2단계",
     file: "/filters/sskim-semi.filter",
-    base: "NeverSink 2-SEMI-STRICT 1.0",
+    base: "NeverSink 2-SEMI-STRICT 1.0.1",
     summary: "맵핑을 시작하면 쓰는 한 단계 엄격한 버전. 위 필터에서 맵의 저가치 잡템만 조금 더 숨기고, 소리는 같다.",
     rules: [
       { label: "전체", show: "NeverSink 2-SEMI-STRICT 기준 (레벨링 구간은 위 필터와 같음)" },
